@@ -1,446 +1,466 @@
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <title>The Harding Prize for Trustworthy Communication</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Harding Prize for Trustworthy Communication</title>
+  <meta name="description" content="The Harding Prize celebrates trustworthy communication that helps people make up their own minds using balanced evidence.">
+  <meta property="og:title" content="The Harding Prize for Trustworthy Communication">
+  <meta property="og:description" content="Celebrating communication that helps people make up their own minds.">
+  <meta property="og:type" content="website">
 
-    <meta name="description" content="The Harding Prize for Trustworthy Communication ">
-    <meta property="og:description" content="competition - communication that helps">
-    <meta property="og:title" content="The Harding Prize for Trustworthy Communication" />
-    <meta property="og:type" content="article" />
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      --cambridge: #A3C1AD;
+      --cambridge-dark: #527A67;
+      --cambridge-deep: #294D3E;
+      --cambridge-pale: #F1F6F3;
+      --ink: #17211c;
+      --muted: #59665f;
+      --white: #ffffff;
+      --warm: #F7F9F8;
+      --line: #D7E3DC;
+      --shadow: 0 18px 45px rgba(32, 63, 49, 0.10);
+      --radius: 20px;
+      --content: 1160px;
+    }
 
-    <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap.min.css">
-    <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.7.0/styles/default.min.css">
-    <link href="/css/screen.css" rel="stylesheet" type="text/css" />
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--white);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: var(--cambridge-deep); text-underline-offset: 3px; }
+    a:hover { color: var(--cambridge-dark); }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid #e6b84a; outline-offset: 3px; }
 
-    <style>
-        /* Brand palette */
-        :root {
-            --cambridge: #A3C1AD;          /* Cambridge blue */
-            --cambridge-dark: #5B8570;     /* darker tone for contrast */
-            --cambridge-very-light: #F4F8F6; /* subtle tinted bg */
-            --text-dark: #222;
-            --text-muted: #666;
-        }
+    .container { width: min(calc(100% - 40px), var(--content)); margin-inline: auto; }
+    .skip-link {
+      position: absolute; left: 16px; top: -80px; z-index: 999;
+      padding: 10px 14px; background: var(--ink); color: var(--white);
+    }
+    .skip-link:focus { top: 16px; }
 
-        /* Navbar alignment and hover color */
-        .navbar { margin-bottom: 0; border-bottom: 1px solid #e5e5e5; }
-        .navbar-default .navbar-brand,
-        .navbar-default .navbar-nav > li > a { color: #1d1d1f; }
-        .navbar-default .navbar-nav > li > a:hover { color: var(--cambridge-dark); }
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .nav-wrap { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); font-weight: 800; text-decoration: none; }
+    .brand img { width: 40px; height: 44px; object-fit: contain; }
+    .nav-toggle { display: none; border: 0; background: none; font: inherit; font-weight: 700; padding: 8px; }
+    .site-nav { display: flex; align-items: center; gap: 24px; }
+    .site-nav a { color: var(--ink); font-size: .95rem; font-weight: 650; text-decoration: none; }
+    .site-nav a:hover { color: var(--cambridge-dark); }
 
-        /* Hero banner */
-        .hero {
-            background: var(--cambridge-very-light);
-            padding: 40px 0 25px;
-            border-bottom: 1px solid #e5e5e5;
-            text-align: center;
-        }
-        .hero .site-title {
-            margin: 0;
-            font-size: 34px;
-            font-weight: 700;
-            color: #1d1d1f;
-        }
-        .hero .site-tagline {
-            margin-top: 8px;
-            font-size: 18px;
-            color: var(--text-muted);
-            font-style: italic;
-        }
-        .hero .announcement {
-            margin-top: 18px;
-            font-size: 18px;
-            font-weight: 600;
-            color: var(--cambridge-dark);
-        }
-        .partners {
-            margin-top: 28px;
-            padding-top: 10px;
-            border-top: 1px solid #ddd;
-        }
-        .sponsor {
-            margin-bottom: 20px;
-            text-align: center;
-        }
-        .sponsor .sponsor-logo {
-            max-width: 200px;
-            margin: 0 auto 10px;
-        }
-        .sponsor .sponsor-caption {
-            font-size: 0.95em;
-            color: var(--text-muted);
-        }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 48px; padding: 11px 20px; border-radius: 999px;
+      border: 2px solid var(--cambridge-deep); background: var(--cambridge-deep);
+      color: var(--white); font-weight: 800; text-decoration: none;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    .button:hover { color: var(--white); background: var(--cambridge-dark); transform: translateY(-2px); box-shadow: 0 10px 25px rgba(35,72,58,.18); }
+    .button.secondary { background: transparent; color: var(--cambridge-deep); }
+    .button.secondary:hover { background: var(--cambridge-pale); color: var(--cambridge-deep); }
+    .button.small { min-height: 42px; padding: 8px 16px; font-size: .9rem; }
 
-        /* Content spacing */
-main.container { 
-    padding-top: 30px; 
-    padding-bottom: 40px; 
-    background-color: #fafafa; /* Add your color here */
-    border-radius: 8px;        /* Optional: gives the corners a nice curve */
-    box-shadow: 0 4px 10px rgba(0,0,0,0.05); /* Optional: makes it "pop" slightly */
-}
+    .hero {
+      position: relative; overflow: hidden;
+      padding: 95px 0 85px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(163,193,173,.58), transparent 28%),
+        radial-gradient(circle at 5% 90%, rgba(163,193,173,.34), transparent 25%),
+        linear-gradient(135deg, #F8FBF9 0%, #E8F1EB 100%);
+    }
+    .hero::after {
+      content: ""; position: absolute; width: 360px; height: 360px; right: -120px; bottom: -180px;
+      border: 70px solid rgba(255,255,255,.58); border-radius: 50%;
+    }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.25fr .75fr; align-items: center; gap: 60px; }
+    .eyebrow { margin: 0 0 14px; color: var(--cambridge-dark); font-size: .82rem; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 0; max-width: 850px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.7rem, 6vw, 5.2rem); line-height: .98; letter-spacing: -.045em; }
+    .tagline { margin: 22px 0 0; font-family: Georgia, "Times New Roman", serif; color: var(--cambridge-dark); font-size: clamp(1.35rem, 2.5vw, 2rem); font-style: italic; }
+    .hero-copy { max-width: 720px; margin: 22px 0 0; color: var(--muted); font-size: 1.16rem; }
+    .hero-association { max-width: 720px; margin: 14px 0 0; color: var(--cambridge-deep); font-size: .96rem; line-height: 1.55; }
+    .hero-association a { color: var(--cambridge-deep); font-weight: 750; }
+    .hero-association em { font-family: Georgia, "Times New Roman", serif; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .hero-card { padding: 32px; border: 1px solid rgba(63,111,90,.18); border-radius: var(--radius); background: rgba(255,255,255,.80); box-shadow: var(--shadow); }
+    .hero-card strong { display: block; font-family: Georgia, "Times New Roman", serif; font-size: 2.2rem; color: var(--cambridge-deep); }
+    .hero-card p { margin: 4px 0 0; color: var(--muted); }
+    .hero-card hr { border: 0; border-top: 1px solid var(--line); margin: 20px 0; }
 
-        /* Existing rubric styles */
-        .rubric1 {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .rubric2 {
-            font-size: 0.9em;
-            font-style: italic;
-            text-align: center;
-            margin: 12px 10px 0;
-            color: var(--text-muted);
-            max-width: 560px;
-        }
+    .status-wrap { position: relative; z-index: 2; margin-top: -35px; }
+    .status {
+      display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 26px;
+      padding: 28px 34px; border-radius: var(--radius); background: var(--cambridge-deep); color: var(--white); box-shadow: var(--shadow);
+    }
+    .status-badge { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: .85rem; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
+    .status-badge::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #d7ed9f; box-shadow: 0 0 0 5px rgba(215,237,159,.14); }
+    .status h2 { margin: 0; font-size: clamp(1.35rem, 2.5vw, 2rem); }
+    .status p { margin: 4px 0 0; color: #d9e9e2; }
+    .status .button { background: var(--white); border-color: var(--white); color: var(--cambridge-deep); white-space: nowrap; }
 
-        .winner { font-style: italic; }
-       
-        /* WINNER BOXES — proper styling */
-.winner-box {
-    background-color: #ffffff;
-    border: 3px solid #888888;   /* visible grey border */
-    padding: 20px 25px;
-    margin: 30px 40px;
-    border-radius: 10px;
-}
-    </style>
+    section { padding: 90px 0; }
+    section.alt { background: var(--cambridge-pale); }
+    .section-heading { max-width: 760px; margin-bottom: 42px; }
+    .section-heading.center { margin-inline: auto; text-align: center; }
+    .section-label { margin: 0 0 8px; color: var(--cambridge-dark); font-size: .8rem; font-weight: 850; letter-spacing: .11em; text-transform: uppercase; }
+    h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 4vw, 3.35rem); line-height: 1.1; letter-spacing: -.025em; }
+    .lead { margin: 16px 0 0; color: var(--muted); font-size: 1.14rem; }
+
+    .principles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .principle { padding: 25px 22px; background: var(--white); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 8px 24px rgba(35,72,58,.05); }
+    .principle-number { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 20px; border-radius: 50%; background: var(--cambridge-pale); color: var(--cambridge-deep); font-weight: 900; }
+    .principle h3 { margin: 0 0 8px; font-size: 1.08rem; line-height: 1.25; }
+    .principle p { margin: 0; color: var(--muted); font-size: .94rem; }
+
+    .entry-layout { display: grid; grid-template-columns: 1.08fr .92fr; gap: 36px; align-items: start; }
+    .entry-panel { padding: 32px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); box-shadow: var(--shadow); }
+    .entry-panel h3 { margin: 0 0 16px; font-size: 1.45rem; }
+    .check-list { margin: 0; padding: 0; list-style: none; }
+    .check-list li { position: relative; padding: 10px 0 10px 31px; border-bottom: 1px solid #edf1ee; }
+    .check-list li:last-child { border-bottom: 0; }
+    .check-list li::before { content: "✓"; position: absolute; left: 0; color: var(--cambridge-dark); font-weight: 900; }
+    .format-tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+    .format-tags span { padding: 7px 11px; border-radius: 999px; background: var(--cambridge-pale); color: var(--cambridge-deep); font-size: .88rem; font-weight: 700; }
+    .steps { counter-reset: step; margin: 0; padding: 0; list-style: none; }
+    .steps li { counter-increment: step; position: relative; min-height: 54px; padding: 0 0 20px 58px; }
+    .steps li::before { content: counter(step); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 39px; height: 39px; border-radius: 50%; background: var(--cambridge-deep); color: var(--white); font-weight: 850; }
+    .entry-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .note { margin-top: 20px; padding: 15px 17px; border-left: 4px solid var(--cambridge); background: var(--cambridge-pale); color: var(--muted); font-size: .93rem; }
+
+    .featured-winners { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .winner-card { display: flex; flex-direction: column; padding: 30px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); box-shadow: 0 10px 30px rgba(35,72,58,.07); }
+    .category { align-self: flex-start; margin-bottom: 16px; padding: 6px 10px; border-radius: 999px; background: var(--cambridge-pale); color: var(--cambridge-deep); font-size: .77rem; font-weight: 850; letter-spacing: .05em; text-transform: uppercase; }
+    .winner-card h3 { margin: 0 0 4px; font-family: Georgia, "Times New Roman", serif; font-size: 1.75rem; }
+    .winner-card .work { margin: 0 0 14px; color: var(--cambridge-dark); font-weight: 750; }
+    .winner-card p { color: var(--muted); }
+    .winner-card .text-link { margin-top: auto; font-weight: 800; }
+
+    .archive { display: grid; gap: 12px; margin-top: 28px; }
+    details { border: 1px solid var(--line); border-radius: 14px; background: var(--white); }
+    summary { cursor: pointer; list-style: none; padding: 20px 54px 20px 22px; font-weight: 850; position: relative; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; position: absolute; right: 22px; top: 13px; font-size: 1.7rem; color: var(--cambridge-dark); }
+    details[open] summary::after { content: "−"; }
+    .details-content { padding: 0 22px 22px; color: var(--muted); }
+    .details-content p:first-child { margin-top: 0; }
+
+    .faq { display: grid; gap: 12px; max-width: 900px; margin: 0 auto; }
+    .faq summary { font-size: 1.04rem; }
+
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 60px; align-items: start; }
+    .about-copy p { color: var(--muted); }
+    .contact-card { padding: 30px; border-radius: var(--radius); background: var(--cambridge-deep); color: var(--white); }
+    .contact-card h3 { margin-top: 0; font-size: 1.5rem; }
+    .contact-card a { color: var(--white); }
+    .partners { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 42px; }
+    .partner { min-height: 180px; padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--white); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+    .partner img { max-width: 170px; max-height: 76px; object-fit: contain; margin-bottom: 16px; }
+    .partner p { margin: 0; color: var(--muted); font-size: .88rem; }
+
+    footer { padding: 32px 0; background: #203D32; color: #c9d8d1; font-size: .9rem; }
+    .footer-wrap { display: flex; justify-content: space-between; gap: 24px; align-items: center; }
+    footer a { color: var(--white); }
+
+    @media (max-width: 980px) {
+      .hero-grid, .entry-layout, .about-grid { grid-template-columns: 1fr; }
+      .hero-card { max-width: 620px; }
+      .principles { grid-template-columns: repeat(2, 1fr); }
+      .principle:last-child { grid-column: 1 / -1; }
+    }
+    @media (max-width: 760px) {
+      .container { width: min(calc(100% - 28px), var(--content)); }
+      .nav-toggle { display: block; }
+      .site-nav { display: none; position: absolute; left: 0; right: 0; top: 76px; padding: 20px; background: var(--white); border-bottom: 1px solid var(--line); box-shadow: var(--shadow); flex-direction: column; align-items: stretch; }
+      .site-nav.open { display: flex; }
+      .site-nav .button { width: 100%; }
+      .hero { padding: 70px 0 72px; }
+      .hero-grid { gap: 34px; }
+      .status { grid-template-columns: 1fr; }
+      .status .button { width: 100%; }
+      section { padding: 68px 0; }
+      .principles, .featured-winners, .partners { grid-template-columns: 1fr; }
+      .principle:last-child { grid-column: auto; }
+      .footer-wrap { flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
 </head>
 
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-    <!-- NAVBAR (uses .container to match content width) -->
-    <nav class="navbar navbar-default">
-        <div class="container">
-            <div class="navbar-header">
-                <button type="button"
-                        class="navbar-toggle collapsed"
-                        data-toggle="collapse"
-                        data-target="#navbar"
-                        aria-expanded="false"
-                        aria-controls="navbar">
-                    <span class="sr-only">Toggle navigation</span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                </button>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top" aria-label="The Harding Prize home">
+        <img src="img/crest.png" alt="University of Cambridge crest">
+        <span>The Harding Prize</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="#trustworthy">What we value</a>
+        <a href="#enter">Enter</a>
+        <a href="#winners">Winners</a>
+        <a href="#faq">FAQ</a>
+        <a href="#association">In association</a>
+        <a href="#about">About</a>
+        <a class="button small" href="https://docs.google.com/forms/d/e/1FAIpQLSf366IYkLY8pGYD2ZP5HaxPsyWGKbDnjoqRfCyHRHJJCiubSQ/viewform?usp=header" target="_blank" rel="noopener">Nominate now</a>
+      </nav>
+    </div>
+  </header>
 
-                <a class="navbar-brand" href="/" style="display:flex;align-items:center;">
-                    <img src="img/crest.png" alt="UC crest" width="40" height="44" style="margin-right:10px;">
-                    <span>The Harding Prize</span>
-                </a>
-            </div>
-
-            <div id="navbar" class="navbar-collapse collapse">
-                <ul class="nav navbar-nav navbar-right">
-                    <!-- uncomment to show the nomination button at the top right-->
-                    
-                    <li>
-                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSf366IYkLY8pGYD2ZP5HaxPsyWGKbDnjoqRfCyHRHJJCiubSQ/viewform?usp=header" target="_blank" rel="noopener">
-                            Nomination Form
-                        </a>
-                    </li>
-                    
-                    <!-- Optional dropdown (fixing structure; currently hidden) -->
-                    <!--
-                    <li class="dropdown">
-                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
-                            About <span class="caret"></span>
-                        </a>
-                        <ul class="dropdown-menu" role="menu">
-                            <li><a href="/pages-output/">The Harding Prize for Trustworthy Communication</a></li>
-                        </ul>
-                    </li>
-                    -->
-                </ul>
-            </div>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">An annual prize for evidence communication</p>
+          <h1>The Harding Prize for Trustworthy Communication</h1>
+          <p class="tagline">…for communication that helps</p>
+          <p class="hero-copy">Celebrating people who communicate evidence so that their audiences can make up their own minds, based on the best information available.</p>
+          <p class="hero-association" id="association">In association with <a href="https://senseaboutscience.org/" target="_blank" rel="noopener">Sense about Science</a>, the <a href="https://sciencemediacentre.org" target="_blank" rel="noopener"><em>Science Media Centre</em></a> and the <a href="https://statslab.cam.ac.uk/" target="_blank" rel="noopener"><em>University of Cambridge Statistical Laboratory</em></a>.</p>
+          <div class="hero-actions">
+            <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSf366IYkLY8pGYD2ZP5HaxPsyWGKbDnjoqRfCyHRHJJCiubSQ/viewform?usp=header" target="_blank" rel="noopener">Submit a nomination</a>
+            <a class="button secondary" href="#winners">Explore previous winners</a>
+          </div>
         </div>
-    </nav>
+        <aside class="hero-card" aria-label="Prize summary">
+          <p class="eyebrow">Up to two annual awards</p>
+          <strong>£3,141.59</strong>
+          <p>for communications aimed at a general or a specialist audience</p>
+        </aside>
+      </div>
+    </section>
 
-    <!-- HERO BANNER -->
-    <header class="hero" role="banner">
-        <div class="container">
-            <h1 class="site-title">The Harding Prize for Trustworthy Communication</h1>
-            <p class="site-tagline">…for communication that helps</p>
-            <p class="announcement"><span style="color:#A3C1AD"><strong>Submissions for 2026 open on the 14th of December</strong></span></p>
-
-            <!-- Partner logos + captions -->
-            <div class="row partners">
-                <div class="col-sm-4 sponsor">
-                    <a href="https://senseaboutscience.org/" target="_blank" rel="noopener">
-                        <img src="img/sense.png" alt="Sense About Science Logo" class="sponsor-logo">
-                    </a>
-                    <p class="sponsor-caption">Sense about Science champions the public interest in sound science and ensures evidence is recognised in public life.</p>
-                </div>
-
-                <div class="col-sm-4 sponsor">
-                    <a href="https://statslab.cam.ac.uk/" target="_blank" rel="noopener">
-                        <img src="img/Stats Logo.png" alt="Stats Lab Logo" class="sponsor-logo">
-                    </a>
-                    <p class="sponsor-caption">Everyone has a right to balanced evidence on issues important to them, presented in a transparent way, to inform but not persuade.</p>
-                </div>
-
-                <div class="col-sm-4 sponsor">
-                    <a href="https://sciencemediacentre.org" target="_blank" rel="noopener">
-                        <img src="img/sms.png" alt="Science Media Centre Logo" class="sponsor-logo">
-                    </a>
-                    <p class="sponsor-caption">The Science Media Centre ensures the public have access to the best scientific evidence and expertise through the news media.</p>
-                </div>
-            </div>
+    <!-- ANNUAL UPDATE: Edit this single panel when nominations open, close or winners are announced. -->
+    <div class="container status-wrap">
+      <section class="status" aria-labelledby="status-title">
+        <div>
+          <div class="status-badge">Nominations opening soon</div>
+          <h2 id="status-title">Submissions for the 2026 prizes open on 14 December 2026</h2>
+          <p>Nominations close on 31 January 2027. Entries must have been placed in the public domain during 2026.</p>
         </div>
-    </header>
+        <a class="button" href="#enter">How to enter</a>
+      </section>
+    </div>
 
-    <!-- MAIN CONTENT -->
-    <main class="container" role="main">
-        <!-- Intro paragraphs -->
-        <div class="row">
-            <div class="col-md-10 col-md-offset-1">
-                <h4 class="text-center" style="margin: 10px 0 0;">
-                    When we have a decision to make, or we want to understand someone else’s decision, we often look for a source of trustworthy evidence on the subject. Yet balanced, useful evidence can be hard to find.
-                </h4>
-                <br/>
-                <h4 class="text-center" style="margin: 0;">
-                    In association with <i>Sense About Science</i> and the <i>Science Media Centre</i>, the <i>University of Cambridge Statistical Laboratory</i> celebrates those who tackle the communication of evidence well, with the annual Harding Prizes for Trustworthy Communication.
-                </h4>
-                <br/>
-                <h4 class="text-center" style="margin: 0;">
-                    These prizes are designed to reward those who are trying to help their audiences make up their own minds on the basis of the best evidence available: communication purely for the benefit of the audience.
-                </h4>
+    <section id="trustworthy">
+      <div class="container">
+        <div class="section-heading center">
+          <p class="section-label">What we value</p>
+          <h2>What makes communication trustworthy?</h2>
+          <p class="lead">The prizes recognise communication that helps people understand evidence and reach their own conclusions, rather than telling them what to think or do.</p>
+        </div>
+        <div class="principles">
+          <article class="principle">
+            <h3>Serves the audience</h3>
+            <p>It is created primarily for the benefit of the people using the information, not the communicator.</p>
+          </article>
+          <article class="principle">
+            <h3>Balanced evidence</h3>
+            <p>It presents the evidence clearly and fairly, including relevant perspectives and trade-offs.</p>
+          </article>
+          <article class="principle">
+            <h3>Open about uncertainty</h3>
+            <p>It acknowledges important limitations, gaps and uncertainties in what is currently known.</p>
+          </article>
+          <article class="principle">
+            <h3>Fits its audience</h3>
+            <p>Its content, depth, length, language and format are appropriate for the intended audience.</p>
+          </article>
+          <article class="principle">
+            <h3>Clear purpose</h3>
+            <p>It is clear about who it is helping and the decision or judgement they are trying to make.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="enter">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-label">Eligibility and nominations</p>
+          <h2>What can be entered, and how?</h2>
+          <p class="lead">The range of eligible subjects, audiences and media is intentionally broad. Anyone can nominate their own work or something they have seen and appreciated.</p>
+        </div>
+        <div class="entry-layout">
+          <article class="entry-panel">
+            <h3>What can be entered?</h3>
+            <ul class="check-list">
+              <li>Communication that helps someone make a decision or form a judgement without telling them what to do.</li>
+              <li>Work intended for either a general public audience or a specialist audience.</li>
+              <li>Communication in English, originating from any country.</li>
+              <li>Work placed in the public domain during 2026.</li>
+              <li>Material that can be taken in within approximately ten minutes and supplied in full for judging.</li>
+              <li>Work whose originator can be correctly identified.</li>
+            </ul>
+            <div class="format-tags" aria-label="Eligible formats">
+              <span>Articles</span><span>Social media</span><span>Websites</span><span>Interactive tools</span><span>Leaflets</span><span>Reports</span><span>Research</span><span>Podcasts</span><span>TV and video</span><span>Speeches</span>
             </div>
+          </article>
+
+          <article class="entry-panel">
+            <h3>How to nominate</h3>
+            <ol class="steps">
+              <li>Choose an eligible piece of communication.</li>
+              <li>Provide the full communication as a URL or file.</li>
+              <li>Tell us when it was published.</li>
+              <li>Explain briefly why you are nominating it.</li>
+              <li>Submit the nomination form or send the information by email.</li>
+            </ol>
+            <div class="entry-actions">
+              <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSf366IYkLY8pGYD2ZP5HaxPsyWGKbDnjoqRfCyHRHJJCiubSQ/viewform?usp=header" target="_blank" rel="noopener">Open nomination form</a>
+              <a class="button secondary" href="mailto:admin@hardingprize.com?subject=Harding%20Prize%20Nomination">Nominate by email</a>
+            </div>
+            <p class="note">Some organisations restrict uploads to external forms. If the form does not work for you, email the nomination, publication date and your reason for nominating it to <a href="mailto:admin@hardingprize.com">admin@hardingprize.com</a>. Nominators remain anonymous.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="winners">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-label">Celebrating excellent practice</p>
+          <h2>Previous winners</h2>
+          <p class="lead">The winning entries show how evidence can be communicated clearly, fairly and usefully across very different subjects and formats.</p>
         </div>
 
-        <hr/>
-
-        <!-- Core sections (original text preserved) -->
-        
-        <style>
-.winners-2025 h3 {
-    font-size: 32px;
-}
-.winners-2025 p {
-    font-size: 18px;
-    line-height: 1.6;
-}
-</style>
-        <div class="row">
-            <div class="col-md-10 col-md-offset-1 winners-2025">
-
-                <!--begins the description for the submissions-->
-                <h3>What kind of evidence?</h3>
-                <p>The Harding Prizes are specifically for those who try to gather together the information that helps someone make a decision, or make their mind up about a subject, <b>without trying to tell them what to do</b>.
-                </p>
-
-                <p>It might be designed for a general audience, to help people make a significant decision in their own daily life: about their personal finances, their health, their education, or a big life change.
-                </p>
-
-                <p>It might be designed for a more specialist audience, to help those making a decision on behalf of others: perhaps if they’re policymakers, head teachers, or business leaders.</p>
-
-                <p>Maybe it will help people make a decision about what to think: on the pros and cons of a big issue - like nuclear power, tax policies or drugs laws.
-                </p>
-
-                <h3>What subjects and formats?</h3>
-                <p>Those above are just examples. The range of eligible subjects, audiences and media is wide, and could include almost anything involving a significant decision. Scroll down to see previous winners and short-listed entries to see the kind of thing that we're looking for.
-                    For the 2026 prize, there will again be two categories: one for communications of evidence to a specialist audience, and one for communications to a broader, general public audience. </p>
-
-                <p>‘Communication' might mean a news article, a social media posting, a website, a leaflet, a report, original research in a journal, a podcast, TV, a speech... As long as it can be taken in within ten minutes (e.g. not a book or a long film), and
-                    you can provide it to us in full for judging. </p>
-
-                <p>Communications must be in English but can originate from any country, worldwide. Entries must have been placed in the public domain during 2025.
-                </p>
-
-                <h3>How is ‘good’ judged?</h3>
-                <p>To aid decision-making, good communication should, above all, be trustworthy. It should primarily serve the interests of the audience, not the communicator. It will present evidence in a balanced and clear way, and it should include
-                    uncertainties and limitations of the evidence.
-                </p>
-                <p>Information should be appropriate for its audience in content, length, depth and format. And it should be clear about what it’s trying to achieve: who is it helping, and what decision are they making?
-                </p>
-
-                <h3>The prize</h3>
-                <p>Each Harding Prize is worth <b>£3,141.59</b> to celebrate the number π.</p>
-
-                <h3>Judging panel</h3>
-
-                <p>
-                    The final Harding Prize winners will be chosen by a panel including: David Spiegelhalter, Alf Collins, David Schley and Alexandra Freeman.
-                </p>
-                
-                <!-- submission form text starts -->
-                
-            <h3 style="padding-top:20px" id="who-can-enter">Who can enter?</h3>
-                <p>Anyone can submit an entry – which can either be a piece of your own work, or something that you have seen and appreciated. In order to be awarded the Harding Prize, the originator of the communication must be correctly identifiable.Communications must be in English but can originate from any country, worldwide. Nominators will remain anonymous, so don't worry about being seen to nominate yourself.</p>
-                
-                <p>The judges’ decision will be final and correspondence will not be entered into.</p>
-                <!--
-                <p><b>Entries for the 2025 prizes is now closed and we will be announcing the winners in late spring 2026.</b></p>
-                -->
-                
-                <!-- text describing how to enter starts here - uncomment when launching, comment when closing -->
-                
-                <p>Opening date: <b>14th December 2026</b>.</p>
-
-                <p>Closing date: <b>31st January 2027</b>.</p>
-
-                <h2>Submitting a nomination</h2>
-                <p>Either email your nomination to <a href="mailto:admin@hardingprize.com?subject=Harding Prize Nomination">admin@hardingprize.com</a>, or use the Nomination Form. Some domains may not be able to use the form because they
-                    restrict the ability to upload files. In that case, please make your nomination by email giving us the nomination (URL or file), when it was published, and why you are nominatng it.</p>
-                <div class="text-center" style="padding-top:20px">
-                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSf366IYkLY8pGYD2ZP5HaxPsyWGKbDnjoqRfCyHRHJJCiubSQ/viewform?usp=header" target="_blank" rel="noopener">
-                        <button type="button" class="btn btn-lg btn-primary">Nomination Form</button>
-                    </a>
-                
-
-                
-                </div>        <!-- closes inner div -->
-                </div>        <!-- closes col-md-10 col-md-offset-1 (MISSING!) -->
-                
-
-                <!-- Quotation block -->
-                <!--<div class="text-center" style="margin:0 50px">
-    <blockquote>
-        <p>
-            We believe that everyone has a right to balanced evidence on issues important to them;
-            evidence presented in a transparent way, to inform but not persuade. So often,
-            communication is focussed on giving people a ‘take home message’, telling them what to
-            think or do.
-        </p>-->
-        
-    </blockquote>
-</div>
-
-                <br><br>
-
-                <!-- previous winners text starts -->
-
-              <!-- 2025's Winners (full original) -->
-               <div class="winner-box">
-                    <h3>2025's Winners</h3>
-                    <p> The judges awarded two Harding Prizes for Trustworthy Communication for 2025 - one for a general and one for a specialist audience.</p>
-                
-                    <p><b>Tom Whipple</b>’s article for The Times, which examines <a href="https://www.thetimes.com/comment/columnists/article/covid-origins-bat-market-lab-leak-examined-hrjk9k78f"> why the debate over Covid 19’s origins continues</a>, won the General Public Audience Award. 
-                    The judges praised the piece for addressing a divisive issue with balance, clearly setting out the evidence for and against the two leading theories, as well as the major uncertainties. The article enables readers to reach their own independent judgements based on the evidence. Indeed, members of the judging panel themselves came away with differing opinions after reading the article which is often a good sign of writing that aims to inform and not persuade!                            
-                            
-                    <p><a href="https://toolsforschools.info/inhub/">IN hub</a>, a tool developed by <b>Rebecca Coniam-Gudka</b>, <b>Abby Russell</b> and <b>Charlotte Kelman</b> at the University of Exeter, won the Specialist Audience Award. 
-                    The judges praised it as an excellent approach to producing a resource to support teachers looking to make evidence-informed decisions about material they can use in the classroom. The fact that the site includes ratings of the strength of evidence, and summaries of opinions on the usefulness, of different resources makes this an informative tool. Many of the resources are given a low evidence rating, highlighting that it is as important to know what resources to avoid using, as which ones might be worth considering. The judges hope to see IN hub further developed in close collaboration with its intended users to enhance its interface.</p>
-                    <br>
-                    <br>                        
-                    <blockquote><p></p> <b>The judging panel</b> <i>“extends its sincere thanks to all entrants and those who nominated others’ work.  In a landscape often marked by communications aiming to tell readers what to think or do, these winners truly set out to allow their audience to make up their own mind. Presenting the weaknesses as well as the strengths of evidence, and being evenhanded, even in contested areas, is an under-recognised skill. The panel is delighted to recognise and celebrate the very best practitioners." </i> </p>
-                        </div>
-
-
-                <!-- 2024's Winners (full original) -->
-               <div class="winner-box">
-                    <h3>2024's Winners</h3>
-                    <p>In 2024 the judges awarded two Harding Prizes for Trustworthy Communication - one for a general and one for a specialist audience</p>
-
-                    <p>The article by the reporter <b>Michael Le Page</b> for the New Scientist on whether <a href="https://www.newscientist.com/article/2422260-should-everyone-start-eating-snakes-to-save-the-planet/">everyone should start eating snakes to save the planet</a> won the General Public Audience Award. 
-                        The judges thought that <i>“This fascinating topic was covered in an elegant and concise manner, offering balanced information”</i> and pointed out that <i>“the article provided a refreshing and interesting angle while at the same time avoiding the sensationalist trap.”</i>.</p>
-                    
-                    <p>The research blog on <a href="https://www.parkinsons.org.uk/research/research-blog/trials-treatments/stem-cell-therapy-parkinsons-are-we-getting-closer">Parkinson's UK website on Stem cell therapy</a> by lead author <b>Emma Rodgers</b> and contributing authors <b>Becky Jones</b> and <b>Katherine Fletcher</b> won the Specialist Audience Award. 
-                        The judges commented that <i>“it was really clear, easy to read summary that would help patients and their families.”</i>. They pointed out that <i>“for a charity focussed on a single disease, it is particularly refreshing to see something this balanced”</i> and stated that they <i>“particularly appreciated the final paragraph which gave an important warning about over-optimism without pouring cold water on hope”</i>.</p>
-                    <br>
-                    <br>                        
-                    <blockquote><p></p>“The judging panel would like to congratulate the winners on their excellent contributions. 
-                            The high standard of the entries for this competition shows that, among all the exaggerations and misinformation, there are also many trustworthy sources of information. We are so pleased to recognise and celebrate the best of these."</blockquote></p>
-                </div>
-
-                <!-- 2023's Winners (full original) -->
-               <div class="winner-box">
-                    <h3>2023's Winners</h3>
-                    <p>In 2023 the prize was again awarded to two categories: one for communication for a general public audience and one for an expert audience.</p>
-
-                    <p><b>Clare Wilson</b>’s feature article won the General Public Audience Award. The article focused on <a href="https://www.newscientist.com/article/mg25734303-400-new-dna-tests-predict-your-disease-risk-are-we-ready-for-them/">new DNA tests that are used to predict disease risk</a>. The judges thought that “in a field of glittering promises, this was a clear, impartial, evidence based exploration into what’s currently known about polygenetic testing and whether it is useful to the individual.” 
-                        They stressed that “the article presented the benefits and problems of the tests in a balanced and thoughtful way…” and that the article was tailored to the needs of the targeted audience and “did not duck the open questions and uncertainties in the research.”</p>
-
-                    <p><b>Katharine Lang</b>’s specialist article addressed on <a href="https://www.bmj.com/content/382/bmj.p1666.full">the use of Paxlovid and other Covid antivirals in current treatment regimes</a> and won the Specialist Audience Award. The judges commented that this short pithy piece targeted at busy doctors <i>“successfully offered prescribing practitioners solid information in a complex and evolving field.”</i>. 
-                        The judges felt that Lang <i>“broke down their piece into a series of key questions which might be asked by clinicians and suggested a balanced range of evidence and well sourced expert opinion in response. This approach acknowledged the individual judgements involved in the prescribing process whilst sharing the latest insights in an informed and accessible format. The judges applauded the piece for being genuinely useful.”</i></p>
-                    <br>
-                    <br>                        
-                    <p>David Spiegelhalter, Chair of the Winton Centre for Risk &amp; Evidence Communication said:
-                    <blockquote><p></p>“I congratulate the winners for their trustworthy communication!  They deal with important and complex issues - polygenic risk scores and Covid treatments - and deliberately engage with a variety of viewpoints. They raise the understanding of their audiences, without trying to persuade them of a particular point-of-view.  Just what we need."</blockquote></p>
-                </div>
-
-                <!-- 2022's Winners (full original) -->
-               <div class="winner-box">
-                    <h3>2022's Winners</h3>
-
-                    <p style="color: grey">In 2022 we decided to have two categories of winner: one for information for a public audience and one for an expert audience.</p>
-                    <p>
-                        The <a href="https://ifs.org.uk/calculators/what-could-happen-nhs-waiting-lists-england" target="_blank">IFS’s interactive NHS waiting list calculator</a> allows people to play around with ‘what if…’ scenarios to see the
-                        effect of different factors on NHS waiting lists. The judges thought that this was a ‘ground breaking’ piece of communication worthy of the Public Audience Award. <i>“Given the importance of data in our society”</i>, said
-                        one judge, <i>“playing with this tool, 
-                        I feel I have seen the future in democratising the models which increasingly shape our lives.”</i>
-                    </p>
-                    <p>
-                        What was particularly important was that it shows <i>“how mathematical models which affect real life decision making are subject to change when the assumptions 
-                        and parameters behind them change, and so the uncertainties and the challenges of using data to reach conclusions.”</i>
-                    </p>
-                    <br>
-                    <p>
-                        The <a href="https://post.parliament.uk/research-briefings/post-pn-0672/" target="_blank">Parliamentary Office of Science &amp; Technology’s ’Green Steel’ briefing for MPs</a>, on how steel production in the UK, responsible
-                        for about 2% of the UK’s total greenhouse gas emissions, can be decarbonised, won the Expert Audience Award. The judges commented that this was
-                        <i>“an excellent example of a complex technical subject explained with superb clarity. Its tone of detached, thoughtful authority was consistently 
-                            accessible and jargon free. The document offered very detailed references; the limitations of the evidence were included and at no point did the 
-                            document attempt to steer the reader to a particular viewpoint.”</i>
-                    </p>
-                    <p>
-                        They added that <i>“The risk of overwhelming the reader was deftly avoided by a clear layout and strong sign posting. The Overview Box and two other boxes 
-                            outlining background information, were models of accurate efficiency.”</i>
-                    </p>
-                    <br>
-                    <p>
-                        The committee also wants to congratulate all those who were shortlisted for the 2022 award, which included a great range of subjects, formats and styles:
-                        <ul>
-                            <li><a href="https://dynomight.net/stoves/" target="_blank">Dynomight: Gas stoves and health</a></li>
-                            <li><a href="https://www.vice.com/en/article/88qge4/the-new-study-on-serotonin-and-depression-isnt-about-antidepressants-chemical-imbalance" target="_blank">Shayla Love (Vice): Serotonin and depression</a></li>
-                            <li><a href="https://youtu.be/ZfPSKEEOwuI" target="_blank">MinuteEarth: How do abortion pills work?</a></li>
-                            <li><a href="https://www.bgs.ac.uk/download/deep-sea-mining-evidence-review/" target="_blank">British Geological Survey: report on deep sea mining</a></li>
-                            <li><a href="https://twitter.com/jburnmurdoch/status/1562004612172873728?s=20&t=2ZxZdXIBpNnuYjs-EM4CwA%20%20(https://twitter.com/jburnmurdoch/status/1562005086519394304?s=20&t=3zIdwD_K40nmCI2aLgXUvw)" target="_blank">John Burn-Murdoch (Financial Times): non-Covid excess deaths twitter thread</a></li>
-                            <li><a href="https://hannahritchie.substack.com/p/lithium-electric-vehicles" target="_blank">Hannah Ritchie: Lithium and electric vehicles</a></li>
-                        </ul>
-                    </p>
-                    <br>
-                    <p><b>David Spiegelhalter, Chair of the Winton Centre for Risk &amp; Evidence Communication</b> said: </p>
-                    <blockquote>
-                        <p>“We are bombarded by messaging that purports to be informing us, but is actually trying to manipulate our emotions and persuade us to think or act in a certain way - say by inducing anxiety, prematurely reassuring, or only
-                            telling one side of the story. This prize celebrates those who genuinely try and tell it how it is, to help us all understand more and make better decisions. All the shortlisted entries deserve our sincere congratulations."
-                        </p>
-                    </blockquote>
-                </div>
-
-                <!-- 2021's Winners (full original) -->
-               <div class="winner-box">
-                    <h3>2021's Winners</h3>
-
-                    <p>The Harding Prize for 2021 was jointly won by the <a href="https://wintoncentre.maths.cam.ac.uk/news/winners-2021-harding-prize-useful-and-trustworthy-communication-announced/#:~:text=ONS%20Covid%20Infection%20Survey" target="_blank">ONS Covid Infection Survey</a>                                and the <a href="https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD013587.pub2/full" target="_blank">Cochrane Review of Hydroxychloroquine for Covid-19</a>.
-                    </p>
-
-
-                    <p><b>Helen Boaden, Chair of the judging panel</b>, commented:</p>
-                    <blockquote>
-                        <p>“It's never been more important for the public and policy makers to have access to the best possible evidence before they make significant decisions for themselves or others. </p>
-                        <p>Both our winners set the gold standard for clearly communicating accurate, trustworthy, transparent data without frills or spin. The panel is delighted to jointly award them the inaugural Harding Prize.”</p>
-                    </blockquote>
-
-                    <p>
-                        The ONS Covid Infection Survey are using their prize money to support lectures, presentations and events in Universities, themed around ‘statistics for the public good’. They are targeting universities with a high proportion of students from under-represented
-                        backgrounds to highlight the importance of our data for shaping government policy and therefore encourage them to take up a career in statistics.
-                    </p>
-                </div>
-
-                <!-- Original long 2021 announcement block (commented in your file) left out intentionally, as it was commented out -->
-            </div>
+        <div class="featured-winners">
+          <article class="winner-card">
+            <span class="category">2025 · General public audience</span>
+            <h3>Tom Whipple</h3>
+            <p class="work">Why the debate over Covid-19’s origins continues</p>
+            <p>The judges praised the piece for addressing a divisive issue with balance, clearly setting out the evidence for and against the two leading theories, as well as the major uncertainties. The article enables readers to reach their own independent judgements based on the evidence. Indeed, members of the judging panel themselves came away with differing opinions after reading the article, which is often a good sign of writing that aims to inform and not persuade!</p>
+            <a class="text-link" href="https://www.thetimes.com/comment/columnists/article/covid-origins-bat-market-lab-leak-examined-hrjk9k78f" target="_blank" rel="noopener">Read the winning article →</a>
+          </article>
+          <article class="winner-card">
+            <span class="category">2025 · Specialist audience</span>
+            <h3>IN hub <span class="winner-names">— Rebecca Coniam-Gudka, Abby Russell and Charlotte Kelman</span></h3>
+            <p class="work">Resources for school staff working in Special Educational Needs and Disabilities</p>
+            <p>The judges praised it as an excellent approach to producing a resource to support teachers looking to make evidence-informed decisions about material they can use in the classroom. The fact that the site includes ratings of the strength of evidence, and summaries of opinions on the usefulness, of different resources makes this an informative tool. Many of the resources are given a low evidence rating, highlighting that it is as important to know what resources to avoid using, as which ones might be worth considering. The judges hope to see IN hub further developed in close collaboration with its intended users to enhance its interface.</p>
+            <a class="text-link" href="https://toolsforschools.info/inhub/" target="_blank" rel="noopener">Explore IN hub →</a>
+          </article>
         </div>
-    </main>
 
-    <script src="//code.jquery.com/jquery-1.11.0.min.js"></script>
-    <script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/js/bootstrap.min.js"></script>
-    <script src="/js/highlight.pack.js" type="application/javascript"></script>
-    <script>hljs.initHighlightingOnLoad();</script>
+        <div class="archive" aria-label="Earlier winners">
+          <details>
+            <summary>2024 winners</summary>
+            <div class="details-content">
+              <p><strong>General Public Audience Award:</strong> Michael Le Page for a <a href="https://www.newscientist.com/article/2422260-should-everyone-start-eating-snakes-to-save-the-planet/" target="_blank" rel="noopener">New Scientist article about eating snakes and environmental impact</a>. The judges praised its concise, balanced approach and avoidance of sensationalism.</p>
+              <p><strong>Specialist Audience Award:</strong> Emma Rodgers, Becky Jones and Katherine Fletcher for a <a href="https://www.parkinsons.org.uk/research/research-blog/trials-treatments/stem-cell-therapy-parkinsons-are-we-getting-closer" target="_blank" rel="noopener">Parkinson’s UK research blog on stem cell therapy</a>. The judges valued its clarity, balance and warning against over-optimism.</p>
+            </div>
+          </details>
+          <details>
+            <summary>2023 winners</summary>
+            <div class="details-content">
+              <p><strong>General Public Audience Award:</strong> Clare Wilson for a <a href="https://www.newscientist.com/article/mg25734303-400-new-dna-tests-predict-your-disease-risk-are-we-ready-for-them/" target="_blank" rel="noopener">feature on DNA tests used to predict disease risk</a>.</p>
+              <p><strong>Specialist Audience Award:</strong> Katharine Lang for a <a href="https://www.bmj.com/content/382/bmj.p1666.full" target="_blank" rel="noopener">BMJ article about Paxlovid and other Covid antivirals</a>.</p>
+            </div>
+          </details>
+          <details>
+            <summary>2022 winners and shortlist</summary>
+            <div class="details-content">
+              <p><strong>Public Audience Award:</strong> the <a href="https://ifs.org.uk/calculators/what-could-happen-nhs-waiting-lists-england" target="_blank" rel="noopener">Institute for Fiscal Studies interactive NHS waiting-list calculator</a>.</p>
+              <p><strong>Expert Audience Award:</strong> the <a href="https://post.parliament.uk/research-briefings/post-pn-0672/" target="_blank" rel="noopener">Parliamentary Office of Science and Technology Green Steel briefing</a>.</p>
+              <p>The shortlist also included work on gas stoves and health, serotonin and depression, abortion pills, deep-sea mining, excess deaths, and lithium for electric vehicles.</p>
+            </div>
+          </details>
+          <details>
+            <summary>2021 inaugural winners</summary>
+            <div class="details-content">
+              <p>The inaugural prize was jointly awarded to the <a href="https://wintoncentre.maths.cam.ac.uk/news/winners-2021-harding-prize-useful-and-trustworthy-communication-announced/#:~:text=ONS%20Covid%20Infection%20Survey" target="_blank" rel="noopener">ONS Covid Infection Survey</a> and the <a href="https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD013587.pub2/full" target="_blank" rel="noopener">Cochrane Review of Hydroxychloroquine for Covid-19</a>.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="faq">
+      <div class="container">
+        <div class="section-heading center">
+          <p class="section-label">Practical information</p>
+          <h2>Frequently asked questions</h2>
+        </div>
+        <div class="faq">
+          <details><summary>Can I nominate my own work?</summary><div class="details-content">Yes. You can nominate your own work or communication created by someone else. Nominators remain anonymous.</div></details>
+          <details><summary>Can entries come from outside the UK?</summary><div class="details-content">Yes. Communications can originate from any country, but they must be in English.</div></details>
+          <details><summary>What does the ten-minute limit mean?</summary><div class="details-content">The judges must be able to take in the submitted communication within approximately ten minutes. A book or long film would therefore not be eligible, while an article, short video, podcast extract, briefing or interactive tool may be.</div></details>
+          <details><summary>What are the two prize categories?</summary><div class="details-content">One prize recognises communication intended for a broad, general public audience. The other recognises communication intended for a more specialist or professional audience.</div></details>
+          <details><summary>What if I cannot upload a file through the form?</summary><div class="details-content">Email the nomination to <a href="mailto:admin@hardingprize.com">admin@hardingprize.com</a>, including the URL or file, the publication date and your reason for nominating it.</div></details>
+          <details><summary>Who chooses the winners?</summary><div class="details-content">The final winners are chosen by a judging panel including David Spiegelhalter, Alf Collins, David Schley and Alexandra Freeman. The judges’ decision is final.</div></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-copy">
+            <p class="section-label">About the prize</p>
+            <h2>Communication for the benefit of the audience</h2>
+            <p>When people need to make a decision, or understand a decision made by someone else, trustworthy evidence can be difficult to find. The annual Harding Prizes celebrate those who tackle this challenge well.</p>
+            <p>The prizes are run by the University of Cambridge Statistical Laboratory in association with Sense about Science and the Science Media Centre. They reward communication that helps audiences make up their own minds on the basis of the best available evidence.</p>
+            <p>Each prize is worth <strong>£3,141.59</strong>, celebrating the number π.</p>
+          </div>
+          <aside class="contact-card">
+            <h3>Contact the Harding Prize</h3>
+            <p>Questions about eligibility, nominations or the competition can be sent to:</p>
+            <p><a href="mailto:admin@hardingprize.com"><strong>admin@hardingprize.com</strong></a></p>
+            <p>For a nomination, please include the communication itself, when it was published and why you believe it should be considered.</p>
+          </aside>
+        </div>
+
+        <div class="partners" aria-label="Partner organisations">
+          <a class="partner" href="https://senseaboutscience.org/" target="_blank" rel="noopener">
+            <img src="img/sense.png" alt="Sense about Science logo">
+            <p>Championing the public interest in sound science and the recognition of evidence in public life.</p>
+          </a>
+          <a class="partner" href="https://statslab.cam.ac.uk/" target="_blank" rel="noopener">
+            <img src="img/Stats Logo.png" alt="University of Cambridge Statistical Laboratory logo">
+            <p>Supporting balanced and transparent evidence that informs without persuading.</p>
+          </a>
+          <a class="partner" href="https://sciencemediacentre.org" target="_blank" rel="noopener">
+            <img src="img/sms.png" alt="Science Media Centre logo">
+            <p>Helping the public access scientific evidence and expertise through the news media.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <span>© <span id="year"></span> The Harding Prize for Trustworthy Communication</span>
+      <span><a href="mailto:admin@hardingprize.com">Contact</a> · <a href="#top">Back to top</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector('.nav-toggle');
+    const nav = document.querySelector('#site-nav');
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }));
+    document.querySelector('#year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
-``
